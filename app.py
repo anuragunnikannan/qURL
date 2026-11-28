@@ -9,7 +9,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import Qt
 from ui import MainWindow
 import components
-# import hupper
+import hupper
 
 
 def create_app():
@@ -18,16 +18,20 @@ def create_app():
 
     base_dir = os.path.dirname(os.path.abspath(components.__file__))
     qss_path = os.path.join(base_dir, "style.qss")
-    with open(qss_path, "r") as f:
-        app.setStyleSheet(f.read())
 
     is_dark = darkdetect.isDark()
+    if is_dark:
+        qss_path = os.path.join(base_dir, "style_dark.qss")
+        
 
     if is_dark:
         QApplication.styleHints().setColorScheme(Qt.ColorScheme.Dark)
     else:
         QApplication.styleHints().setColorScheme(Qt.ColorScheme.Light)
-        
+
+    with open(qss_path, "r") as f:
+        app.setStyleSheet(f.read())
+
     window = MainWindow()
     window.show()
 
@@ -38,5 +42,5 @@ def create_app():
         loop.run_forever()
 
 if __name__ == "__main__":
-    create_app()
-    # reloader = hupper.start_reloader("app.create_app")
+    # create_app()
+    reloader = hupper.start_reloader("app.create_app")

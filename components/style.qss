@@ -1,5 +1,7 @@
 #method_selector {
     padding: 5px;
+    background-color: #fff;
+    color: #000;
 }
 
 #url_input {
@@ -11,6 +13,7 @@
     padding: 7px;
     border-radius: 5px;
     font-weight: normal;
+    color: #fff;
 }
 
 #send_button:disabled {
@@ -23,6 +26,7 @@ QTableWidget::item:selected {
 
 #delete_header_item_button {
     border-radius: 5px;
+    
 }
 
 #body_content_type_tab_widget QTabBar::tab {

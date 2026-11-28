@@ -1,6 +1,7 @@
-from PySide6.QtWidgets import QApplication, QButtonGroup, QFileDialog, QRadioButton, QSizePolicy, QStackedWidget, QTableWidget, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout, QComboBox, QLineEdit, QPushButton, QPlainTextEdit, QSplitter, QTabWidget, QLabel, QStyledItemDelegate, QTextBrowser
+from PySide6.QtWidgets import QApplication, QButtonGroup, QFileDialog, QRadioButton, QSizePolicy, QStackedWidget, QTableWidget, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout, QComboBox, QLineEdit, QPushButton, QPlainTextEdit, QSplitter, QTabWidget, QLabel, QStyledItemDelegate, QTextBrowser, QToolBar
 from PySide6.QtWebEngineWidgets import QWebEngineView
-from PySide6.QtGui import Qt, QFont, QFontMetrics
+from PySide6.QtGui import Qt, QFont, QFontMetrics, QAction, QColor, QPalette
+import components
 from components.dynamic_syntax_highlighter import DynamicHighlighter
 from components.files_table import FilesTable
 from components.table import Table
@@ -15,6 +16,9 @@ from utils.http_status_codes import HTTP_STATUS_CODES
 from utils.formatter import format_response
 import traceback
 from config import config
+from pathlib import Path
+import darkdetect
+import os
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -26,6 +30,25 @@ class MainWindow(QMainWindow):
         height = screen.height() * 0.6
         
         self.resize(width, height)
+
+        toolbar = QToolBar("My main toolbar")
+        toolbar.setMovable(False)
+        self.addToolBar(toolbar)
+
+        self.dark_icon = MaterialIcon("dark_mode")
+        self.dark_icon.set_color(QColor("#777777"))
+        self.light_icon = MaterialIcon("light_mode")
+        self.light_icon.set_color(QColor("#777777"))
+
+        self.toggle_mode_button_action = QAction(self.light_icon, "Light mode", self)
+        self.toggle_mode_button_action.triggered.connect(self.toggle_mode)
+
+        # spacer added to push the toggle button to the right side of the toolbar
+        spacer = QWidget()
+        spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        toolbar.addWidget(spacer)
+
+        toolbar.addAction(self.toggle_mode_button_action)
 
         self.combo_box = QComboBox(self)
         self.combo_box.setObjectName("method_selector")
@@ -159,6 +182,26 @@ class MainWindow(QMainWindow):
         
         self.setCentralWidget(container)
         self.status_bar = self.statusBar()
+
+    def toggle_mode(self):
+        hints = QApplication.instance().styleHints()
+    
+        app = QApplication.instance()
+        base_dir = os.path.dirname(os.path.abspath(components.__file__))
+        qss_path = os.path.join(base_dir, "style.qss")
+
+        if hints.colorScheme() == Qt.ColorScheme.Dark:
+            hints.setColorScheme(Qt.ColorScheme.Light)
+            qss_path = os.path.join(base_dir, "style.qss")
+            self.toggle_mode_button_action.setIcon(self.dark_icon)
+        else:
+            hints.setColorScheme(Qt.ColorScheme.Dark)
+            qss_path = os.path.join(base_dir, "style_dark.qss")
+            self.toggle_mode_button_action.setIcon(self.light_icon)
+
+        with open(qss_path, "r") as f:
+            app.setStyleSheet(f.read())
+
 
     @asyncSlot()
     async def button_clicked(self):

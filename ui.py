@@ -21,7 +21,7 @@ import darkdetect
 import os
 
 class MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, dark_mode):
         super().__init__()
         self.setWindowTitle("qURL")
 
@@ -30,6 +30,8 @@ class MainWindow(QMainWindow):
         height = screen.height() * 0.6
         
         self.resize(width, height)
+
+        self.dark_mode = dark_mode
 
         toolbar = QToolBar("My main toolbar")
         toolbar.setMovable(False)
@@ -119,7 +121,7 @@ class MainWindow(QMainWindow):
         self.raw_content_type_selector.setObjectName("raw_content_type_selector")
         self.raw_content_type_selector.addItems(["json", "html", "xml", "text"])
         self.raw_content_type_selector.hide()
-        self.raw_body_content_highlighter = DynamicHighlighter(self.body_input_raw_editor.document())
+        self.raw_body_content_highlighter = DynamicHighlighter(self.body_input_raw_editor.document(), self.dark_mode)
         self.raw_content_type_selector.currentTextChanged.connect(self.on_raw_content_type_changed)
 
         self.body_content_type_tab_widget.currentChanged.connect(self.body_content_type_tab_widget_changed)
@@ -149,7 +151,8 @@ class MainWindow(QMainWindow):
         
         # Dynamic highlighter setup
         self.response_viewer_highlighter = DynamicHighlighter(
-            self.response_viewer.document()
+            self.response_viewer.document(),
+            self.dark_mode
         )
         
         self.response_header_editor = Table(editable=False)
@@ -190,7 +193,7 @@ class MainWindow(QMainWindow):
         base_dir = os.path.dirname(os.path.abspath(components.__file__))
         qss_path = os.path.join(base_dir, "style.qss")
 
-        if hints.colorScheme() == Qt.ColorScheme.Dark:
+        if self.dark_mode:
             hints.setColorScheme(Qt.ColorScheme.Light)
             qss_path = os.path.join(base_dir, "style.qss")
             self.toggle_mode_button_action.setIcon(self.dark_icon)
@@ -201,6 +204,10 @@ class MainWindow(QMainWindow):
 
         with open(qss_path, "r") as f:
             app.setStyleSheet(f.read())
+
+        self.dark_mode = not self.dark_mode
+        self.response_viewer_highlighter.dark_mode = self.dark_mode
+        self.response_viewer_highlighter.rehighlight()
 
 
     @asyncSlot()

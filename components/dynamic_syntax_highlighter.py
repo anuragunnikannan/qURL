@@ -19,13 +19,13 @@ import darkdetect
 
 class DynamicHighlighter(QSyntaxHighlighter):
 
-	def __init__(self, document):
+	def __init__(self, document, dark_mode):
 		super().__init__(document)
 		self.lexer = JsonLexer()
 		self.detected_mime = "application/json"
 		self.detected_name = "json"
 		style_name = ""
-		if darkdetect.isDark():
+		if dark_mode:
 			style_name = "monokai"
 		else:
 			style_name = "default"

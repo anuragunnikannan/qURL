@@ -20,11 +20,9 @@ def create_app():
     qss_path = os.path.join(base_dir, "style.qss")
 
     is_dark = darkdetect.isDark()
-    if is_dark:
-        qss_path = os.path.join(base_dir, "style_dark.qss")
-        
 
     if is_dark:
+        qss_path = os.path.join(base_dir, "style_dark.qss")
         QApplication.styleHints().setColorScheme(Qt.ColorScheme.Dark)
     else:
         QApplication.styleHints().setColorScheme(Qt.ColorScheme.Light)
@@ -32,7 +30,7 @@ def create_app():
     with open(qss_path, "r") as f:
         app.setStyleSheet(f.read())
 
-    window = MainWindow()
+    window = MainWindow(dark_mode=is_dark)
     window.show()
 
     loop = QEventLoop(app)

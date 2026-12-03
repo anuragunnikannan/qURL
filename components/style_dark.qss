@@ -1,11 +1,51 @@
-#method_selector {
+#MainWindow {
+    background-color: #222222;
+}
+
+QComboBox {
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+
+/* Popup list background and text */
+QComboBox QAbstractItemView {
+    background-color: #222222;
+    color: #ffffff;
+    border: 1px solid #555555;
+    outline: 0px;
+    selection-background-color: #555555;
+    selection-color: #ffffff;
+}
+
+QComboBox QAbstractItemView::item {
     padding: 5px;
-    background-color: #333;
-    color: #fff;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 20px;
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: url("public/down-arrow-light.svg");
+    width: 12px;
+    height: 12px;
+    /* border: 2px solid #ffffff; */
+    border-top: none;
+    border-left: none;
 }
 
 #url_input {
     padding: 5px;
+    background-color: #222222;
+    color: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 4px;
 }
 
 #send_button {
@@ -25,11 +65,45 @@ QTableWidget::item:selected {
 
 #delete_header_item_button {
     border-radius: 5px;
-    
+
+}
+
+#request_tab_widget {
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 4px;
+}
+
+/* Empty area below the last row */
+QWidget#table QTableWidget::viewport {
+    background-color: #2b2b2b;
+}
+
+/* Table headers */
+QWidget#table QHeaderView::section {
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: none;
+    border-bottom: 1px solid #444444;
+}
+
+/* Table cells */
+QWidget#table QTableWidget::item {
+    background-color: #2b2b2b;
+    color: #ffffff;
+}
+
+QTableWidget {
+    background-color: #2b2b2b;
+}
+
+QTableWidget::viewport {
+    background-color: #2b2b2b;
 }
 
 #body_content_type_tab_widget QTabBar::tab {
-    padding: 3px 10px;
+    padding: 5px 10px;
     font-size: 11px;
     background: transparent;
 }
@@ -41,7 +115,7 @@ QTableWidget::item:selected {
 }
 
 #raw_content_type_selector {
-    /* padding: 3px; */
+    padding: 5px;
     font-size: 11px;
     /* background: transparent; */
 }

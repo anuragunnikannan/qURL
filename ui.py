@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QApplication, QButtonGroup, QFileDialog, QRadioButton, QSizePolicy, QStackedWidget, QTableWidget, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout, QComboBox, QLineEdit, QPushButton, QPlainTextEdit, QSplitter, QTabWidget, QLabel, QStyledItemDelegate, QTextBrowser, QToolBar
+from PySide6.QtWidgets import QApplication, QButtonGroup, QFileDialog, QItemDelegate, QListView, QRadioButton, QSizePolicy, QStackedWidget, QTableWidget, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout, QComboBox, QLineEdit, QPushButton, QPlainTextEdit, QSplitter, QTabWidget, QLabel, QStyledItemDelegate, QTextBrowser, QToolBar
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtGui import Qt, QFont, QFontMetrics, QAction, QColor, QPalette
 import components
@@ -34,6 +34,7 @@ class MainWindow(QMainWindow):
         self.dark_mode = dark_mode
 
         toolbar = QToolBar("My main toolbar")
+        toolbar.setObjectName("main_toolbar")
         toolbar.setMovable(False)
         self.addToolBar(toolbar)
 
@@ -54,6 +55,8 @@ class MainWindow(QMainWindow):
 
         self.combo_box = QComboBox(self)
         self.combo_box.setObjectName("method_selector")
+        self.combo_box.setView(QListView())
+        # self.combo_box.setItemDelegate(QItemDelegate(self.combo_box))
         self.combo_box.addItem("GET")
         self.combo_box.addItem("POST")
         self.combo_box.addItem("PUT")
@@ -76,6 +79,7 @@ class MainWindow(QMainWindow):
         top_layout.addWidget(self.send_button)
 
         self.header_input = Table(editable=True)
+        # self.header_input.setObjectName("header_input")
         self.body_input_raw_editor = CodeEditor()
         metrics = QFontMetrics(self.header_input.font())
         self.body_input_raw_editor.setTabStopDistance(4 * metrics.horizontalAdvance(' '))
@@ -118,6 +122,7 @@ class MainWindow(QMainWindow):
         self.body_content_type_tab_widget.addTab(self.body_input_raw_editor, "raw")
 
         self.raw_content_type_selector = QComboBox()
+        self.raw_content_type_selector.setView(QListView())
         self.raw_content_type_selector.setObjectName("raw_content_type_selector")
         self.raw_content_type_selector.addItems(["json", "html", "xml", "text"])
         self.raw_content_type_selector.hide()
@@ -132,6 +137,7 @@ class MainWindow(QMainWindow):
         central_layout = QSplitter(Qt.Horizontal)
 
         request_tab_widget = QTabWidget()
+        request_tab_widget.setObjectName("request_tab_widget")
 
         request_tab_widget.addTab(self.header_input, "Headers")
         request_tab_widget.addTab(body_tab, "Body")
@@ -194,11 +200,11 @@ class MainWindow(QMainWindow):
         qss_path = os.path.join(base_dir, "style.qss")
 
         if self.dark_mode:
-            hints.setColorScheme(Qt.ColorScheme.Light)
+            # hints.setColorScheme(Qt.ColorScheme.Light)
             qss_path = os.path.join(base_dir, "style.qss")
             self.toggle_mode_button_action.setIcon(self.dark_icon)
         else:
-            hints.setColorScheme(Qt.ColorScheme.Dark)
+            # hints.setColorScheme(Qt.ColorScheme.Dark)
             qss_path = os.path.join(base_dir, "style_dark.qss")
             self.toggle_mode_button_action.setIcon(self.light_icon)
 
@@ -206,8 +212,8 @@ class MainWindow(QMainWindow):
             app.setStyleSheet(f.read())
 
         self.dark_mode = not self.dark_mode
-        self.response_viewer_highlighter.dark_mode = self.dark_mode
-        self.response_viewer_highlighter.rehighlight()
+        # self.response_viewer_highlighter.dark_mode = self.dark_mode
+        # self.response_viewer_highlighter.rehighlight()
 
 
     @asyncSlot()

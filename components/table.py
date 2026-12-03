@@ -18,6 +18,8 @@ class Table(QWidget):
         self.editable = editable
         if self.editable:
             self.table = QTableWidget(0, 3)
+            self.table.viewport().setAutoFillBackground(True)
+            self.setObjectName("table")
             self.table.setHorizontalHeaderLabels([" ", "Key", "Value"])
             self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
             self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)

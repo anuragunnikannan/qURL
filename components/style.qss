@@ -1,11 +1,55 @@
-#method_selector {
+#MainWindow {
+    background-color: #ffffff;
+}
+
+QComboBox {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #555555;
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+
+/* Popup list background and text */
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #555555;
+    outline: 0px;
+    selection-background-color: #555555;
+    selection-color: #000000;
+}
+
+QComboBox QAbstractItemView::item {
     padding: 5px;
-    background-color: #fff;
-    color: #000;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 20px;
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: url("public/down-arrow-dark.svg");
+    width: 12px;
+    height: 12px;
+    /* border: 2px solid #ffffff; */
+    border-top: none;
+    border-left: none;
+}
+
+#main_toolbar {
+    background-color: #ffffff;
 }
 
 #url_input {
     padding: 5px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #555555;
+    border-radius: 4px;
 }
 
 #send_button {
@@ -26,11 +70,45 @@ QTableWidget::item:selected {
 
 #delete_header_item_button {
     border-radius: 5px;
-    
+
+}
+
+#request_tab_widget {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #555555;
+    border-radius: 4px;
+}
+
+/* Empty area below the last row */
+QWidget#table QTableWidget::viewport {
+    background-color: #ffffff;
+}
+
+/* Table headers */
+QWidget#table QHeaderView::section {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-bottom: 1px solid #444444;
+}
+
+/* Table cells */
+QWidget#table QTableWidget::item {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+QTableWidget {
+    background-color: #ffffff;
+}
+
+QTableWidget::viewport {
+    background-color: #ffffff;
 }
 
 #body_content_type_tab_widget QTabBar::tab {
-    padding: 3px 10px;
+    padding: 5px 10px;
     font-size: 11px;
     background: transparent;
 }
@@ -42,7 +120,7 @@ QTableWidget::item:selected {
 }
 
 #raw_content_type_selector {
-    /* padding: 3px; */
+    padding: 5px;
     font-size: 11px;
     /* background: transparent; */
 }

@@ -54,6 +54,7 @@ QComboBox::down-arrow {
 
 #send_button {
     background-color: #0d9c41;
+    color: #ffffff;
     padding: 7px;
     border-radius: 5px;
     font-weight: bold;
@@ -113,7 +114,7 @@ QTabBar {
 
 QTabBar::tab {
     padding: 4px 10px;
-    font-size: 11px;
+    /* font-size: 11px; */
     background-color: transparent;
     color: #000000;
     border-top-left-radius: 4px;
@@ -132,7 +133,7 @@ QTabWidget::pane {
 
 #raw_content_type_selector {
     padding: 5px;
-    font-size: 11px;
+    /* font-size: 11px; */
 }
 
 QStackedWidget {

@@ -106,7 +106,7 @@ QTabBar {
 
 QTabBar::tab {
     padding: 4px 10px;
-    font-size: 11px;
+    /* font-size: 11px; */
     background-color: transparent;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
@@ -123,7 +123,7 @@ QTabWidget::pane {
 
 #raw_content_type_selector {
     padding: 5px;
-    font-size: 11px;
+    /* font-size: 11px; */
 
 }
 

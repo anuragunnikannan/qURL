@@ -54,26 +54,82 @@ class CodeEditor(QPlainTextEdit):
         cr = self.contentsRect()
         self.lineNumberArea.setGeometry(QRect(cr.left(), cr.top(), self.lineNumberAreaWidth(), cr.height()))
 
+    # def lineNumberAreaPaintEvent(self, event):
+    #     painter = QPainter(self.lineNumberArea)
+    #     # Background color for the line number area
+    #     painter.fillRect(event.rect(), self.palette().color(QPalette.Mid))
+
+    #     painter.setPen(self.palette().color(QPalette.Mid))
+    #     painter.drawLine(event.rect().width() - 1, event.rect().top(), 
+    #                  event.rect().width() - 1, event.rect().bottom())
+
+    #     block = self.firstVisibleBlock()
+    #     blockNumber = block.blockNumber()
+    #     top = round(self.blockBoundingGeometry(block).translated(self.contentOffset()).top())
+    #     bottom = top + round(self.blockBoundingRect(block).height())
+
+    #     while block.isValid() and top <= event.rect().bottom():
+    #         if block.isVisible() and bottom >= event.rect().top():
+    #             number = str(blockNumber + 1)
+    #             painter.setPen(self.palette().color(QPalette.Text))
+    #             painter.drawText(0, top, self.lineNumberArea.width(), self.fontMetrics().height(),
+    #                              Qt.AlignCenter, number)
+
+    #         block = block.next()
+    #         top = bottom
+    #         bottom = top + round(self.blockBoundingRect(block).height())
+    #         blockNumber += 1
+
     def lineNumberAreaPaintEvent(self, event):
         painter = QPainter(self.lineNumberArea)
-        # Background color for the line number area
-        painter.fillRect(event.rect(), self.palette().color(QPalette.Mid))
 
-        painter.setPen(self.palette().color(QPalette.Mid))
-        painter.drawLine(event.rect().width() - 1, event.rect().top(), 
-                     event.rect().width() - 1, event.rect().bottom())
+        palette = self.palette()
+
+        # Gutter background should match the editor background
+        painter.fillRect(
+            event.rect(),
+            palette.color(QPalette.ColorRole.Base)
+        )
+
+        # Gutter separator
+        painter.setPen(
+            palette.color(QPalette.ColorRole.Mid)
+        )
+
+        painter.drawLine(
+            event.rect().width() - 1,
+            event.rect().top(),
+            event.rect().width() - 1,
+            event.rect().bottom()
+        )
 
         block = self.firstVisibleBlock()
         blockNumber = block.blockNumber()
-        top = round(self.blockBoundingGeometry(block).translated(self.contentOffset()).top())
+
+        top = round(
+            self.blockBoundingGeometry(block)
+            .translated(self.contentOffset()).top()
+        )
+
         bottom = top + round(self.blockBoundingRect(block).height())
 
         while block.isValid() and top <= event.rect().bottom():
+
             if block.isVisible() and bottom >= event.rect().top():
                 number = str(blockNumber + 1)
-                painter.setPen(self.palette().color(QPalette.Text))
-                painter.drawText(0, top, self.lineNumberArea.width(), self.fontMetrics().height(),
-                                 Qt.AlignCenter, number)
+
+                painter.setPen(
+                    palette.color(QPalette.ColorRole.Text)
+                )
+
+                painter.drawText(
+                    0,
+                    top,
+                    self.lineNumberArea.width(),
+                    self.fontMetrics().height(),
+                    Qt.AlignmentFlag.AlignCenter,
+                    number
+                )
 
             block = block.next()
             top = bottom

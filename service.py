@@ -15,7 +15,7 @@ async def get(url, headers):
     res["headers"] = dict(result.headers)
     res["size"] = len(result.content)
 
-    if result.headers["content-type"] == "application/json":
+    if result.headers.get("content-type") == "application/json":
         res["content"] = json.dumps(
                 result.json(),
                 indent=4,
@@ -23,6 +23,8 @@ async def get(url, headers):
             )
     else:
         res["content"] = result.text
+        if not result.headers.get("content-type"):
+            res["headers"]["content-type"] = "text/plain"
     return res
 
 async def post(url, headers, body, files=None):
@@ -39,7 +41,7 @@ async def post(url, headers, body, files=None):
     res["headers"] = result.headers
     res["size"] = len(result.content)
 
-    if result.headers["content-type"] == "application/json":
+    if result.headers.get("content-type") == "application/json":
         res["content"] = json.dumps(
                 result.json(),
                 indent=4,
@@ -47,6 +49,8 @@ async def post(url, headers, body, files=None):
             )
     else:
         res["content"] = result.text
+        if not result.headers.get("content-type"):
+            res["headers"]["content-type"] = "text/plain"
     return res
 
 async def put(url, headers, body, files=None):
@@ -61,7 +65,7 @@ async def put(url, headers, body, files=None):
     res["headers"] = result.headers
     res["size"] = len(result.content)
 
-    if result.headers["content-type"] == "application/json":
+    if result.headers.get("content-type") == "application/json":
         res["content"] = json.dumps(
                 result.json(),
                 indent=4,
@@ -69,6 +73,8 @@ async def put(url, headers, body, files=None):
             )
     else:
         res["content"] = result.text
+        if not result.headers.get("content-type"):
+            res["headers"]["content-type"] = "text/plain"
     return res
 
 async def delete(url, headers, files=None):
@@ -83,7 +89,7 @@ async def delete(url, headers, files=None):
     res["headers"] = result.headers
     res["size"] = len(result.content)
 
-    if result.headers["content-type"] == "application/json":
+    if result.headers.get("content-type") == "application/json":
         res["content"] = json.dumps(
                 result.json(),
                 indent=4,
@@ -91,6 +97,8 @@ async def delete(url, headers, files=None):
             )
     else:
         res["content"] = result.text
+        if not result.headers.get("content-type"):
+            res["headers"]["content-type"] = "text/plain"
     return res
 
 def invoke(url, method, headers, body, files=None):

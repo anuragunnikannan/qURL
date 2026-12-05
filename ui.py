@@ -96,8 +96,10 @@ class MainWindow(QMainWindow):
         form_data_layout = QVBoxLayout(form_data_layout_widget)
 
         form_fields_label = QLabel("Form Fields")
+        form_fields_label.setObjectName("form_fields_label")
         self.body_content_formdata_table = Table(editable=True)
         fields_label = QLabel("Files")
+        fields_label.setObjectName("file_fields_label")
         self.body_content_files_table = FilesTable()
         form_data_layout.addWidget(form_fields_label)
         form_data_layout.addWidget(self.body_content_formdata_table)
@@ -108,13 +110,16 @@ class MainWindow(QMainWindow):
         binary_file_layout = QVBoxLayout(binary_file_layout_widget)
         binary_file_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.body_content_binary_file_path = QLabel("No file selected")
+        self.body_content_binary_file_path.setObjectName("binary_file_path_label")
         select_file_button = QPushButton("Select File")
+        select_file_button.setObjectName("select_file_button")
         select_file_button.clicked.connect(self.select_binary_file)
         binary_file_layout.addWidget(self.body_content_binary_file_path)
         binary_file_layout.addWidget(select_file_button)
 
         self.body_content_type_tab_widget = QTabWidget()
         self.body_content_type_tab_widget.setObjectName("body_content_type_tab_widget")
+        self.body_content_type_tab_widget.setDocumentMode(True)
         self.body_content_type_tab_widget.addTab(QStackedWidget(), "none")
         self.body_content_type_tab_widget.addTab(form_data_layout_widget, "form-data")
         self.body_content_type_tab_widget.addTab(self.body_content_urlencoded_table, "urlencoded")
@@ -128,6 +133,7 @@ class MainWindow(QMainWindow):
         self.raw_content_type_selector.hide()
         self.raw_body_content_highlighter = DynamicHighlighter(self.body_input_raw_editor.document(), self.dark_mode)
         self.raw_content_type_selector.currentTextChanged.connect(self.on_raw_content_type_changed)
+        self.raw_content_type_selector.setObjectName("raw_content_type_selector")
 
         self.body_content_type_tab_widget.currentChanged.connect(self.body_content_type_tab_widget_changed)
 
@@ -146,8 +152,11 @@ class MainWindow(QMainWindow):
         # right section
 
         self.status_label = QLabel("")
+        self.status_label.setObjectName("status_label")
         self.size_label = QLabel("")
+        self.size_label.setObjectName("status_label")
         self.time_label = QLabel("")
+        self.time_label.setObjectName("status_label")
       
         self.response_viewer = CodeEditor()
         metrics = QFontMetrics(self.response_viewer.font())
@@ -169,6 +178,7 @@ class MainWindow(QMainWindow):
         self.response_preview.setHtml("<p></p>")
 
         response_tab_widget = QTabWidget()
+        response_tab_widget.setObjectName("response_tab_widget")
         
 
         response_tab_widget.addTab(self.response_viewer, "Response")
@@ -212,8 +222,15 @@ class MainWindow(QMainWindow):
             app.setStyleSheet(f.read())
 
         self.dark_mode = not self.dark_mode
+        self.response_viewer_highlighter.set_theme(self.dark_mode)
+        self.raw_body_content_highlighter.set_theme(self.dark_mode)
         # self.response_viewer_highlighter.dark_mode = self.dark_mode
         # self.response_viewer_highlighter.rehighlight()
+        # self.raw_body_content_highlighter.dark_mode = self.dark_mode
+        # self.raw_body_content_highlighter.rehighlight()
+        # self.body_input_raw_editor.update()
+        # self.body_input_raw_editor.lineNumberArea.update()
+
 
 
     @asyncSlot()
@@ -243,13 +260,13 @@ class MainWindow(QMainWindow):
 
             color = "white"
             if result["status"] >= 100 and result["status"] < 200:
-                color = "blue"
+                color = "#0078d7"
             elif result["status"] >= 200 and result["status"] < 300:
-                color = "green"
+                color = "#0d9c41"
             elif result["status"] >= 300 and result["status"] < 400:
-                color = "orange"
+                color = "#ffa500"
             else:
-                color = "red"
+                color = "#ff0000"
 
             self.response_header_editor.set_data(result["headers"])
             self.response_viewer.setPlainText(format_response(str(result["content"]), result["headers"]["content-type"]))

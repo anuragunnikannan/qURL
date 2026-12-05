@@ -20,6 +20,7 @@ class FilePickerCell(QWidget):
         self.path_edit.setPlaceholderText("Select file...")
 
         self.browse_btn = QPushButton("Browse")
+        self.browse_btn.setObjectName("browse_button")
         self.browse_btn.setFixedWidth(65)
         self.browse_btn.clicked.connect(self._browse)
 
@@ -48,6 +49,7 @@ class FilesTable(QWidget):
         
         self.table = QTableWidget(0, 3)
         self.table.setHorizontalHeaderLabels([" ", "Key", "Value"])
+        self.setObjectName("files_table")
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
         self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)
         self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)

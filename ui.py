@@ -10,7 +10,6 @@ from components.syntax_highlighter import JsonHighlighter
 from qasync import asyncSlot
 from PySide6.QtGui import QIcon
 from PySide6.QtCore import QTimer, Qt
-from qt_material_icons import MaterialIcon
 from components.code_editor import CodeEditor
 from utils.http_status_codes import HTTP_STATUS_CODES
 from utils.formatter import format_response
@@ -38,12 +37,7 @@ class MainWindow(QMainWindow):
         toolbar.setMovable(False)
         self.addToolBar(toolbar)
 
-        self.dark_icon = MaterialIcon("dark_mode")
-        self.dark_icon.set_color(QColor("#777777"))
-        self.light_icon = MaterialIcon("light_mode")
-        self.light_icon.set_color(QColor("#777777"))
-
-        self.toggle_mode_button_action = QAction(self.light_icon, "Light mode", self)
+        self.toggle_mode_button_action = QAction("Light mode", self)
         self.toggle_mode_button_action.triggered.connect(self.toggle_mode)
 
         # spacer added to push the toggle button to the right side of the toolbar
@@ -52,6 +46,8 @@ class MainWindow(QMainWindow):
         toolbar.addWidget(spacer)
 
         toolbar.addAction(self.toggle_mode_button_action)
+        self.theme_btn = toolbar.widgetForAction(self.toggle_mode_button_action)
+        self.theme_btn.setObjectName("toggle_mode_button")
 
         self.combo_box = QComboBox(self)
         self.combo_box.setObjectName("method_selector")
@@ -68,8 +64,9 @@ class MainWindow(QMainWindow):
 
         self.send_button = QPushButton("Send  ")
         self.send_button.setObjectName("send_button")
-        self.send_button.setIcon(QIcon(MaterialIcon("send")))
-        self.send_button.setLayoutDirection(Qt.RightToLeft)
+        # self.icon_manager.register("send", self.send_button, "send")
+        # self.send_button.setIcon(QIcon(MaterialIcon("send")))
+        # self.send_button.setLayoutDirection(Qt.RightToLeft)
         self.send_button.clicked.connect(self.button_clicked)
 
         # left section
@@ -212,11 +209,11 @@ class MainWindow(QMainWindow):
         if self.dark_mode:
             # hints.setColorScheme(Qt.ColorScheme.Light)
             qss_path = os.path.join(base_dir, "style.qss")
-            self.toggle_mode_button_action.setIcon(self.dark_icon)
+            # self.toggle_mode_button_action.setIcon(self.dark_icon)
         else:
             # hints.setColorScheme(Qt.ColorScheme.Dark)
             qss_path = os.path.join(base_dir, "style_dark.qss")
-            self.toggle_mode_button_action.setIcon(self.light_icon)
+            # self.toggle_mode_button_action.setIcon(self.light_icon)
 
         with open(qss_path, "r") as f:
             app.setStyleSheet(f.read())
@@ -224,6 +221,7 @@ class MainWindow(QMainWindow):
         self.dark_mode = not self.dark_mode
         self.response_viewer_highlighter.set_theme(self.dark_mode)
         self.raw_body_content_highlighter.set_theme(self.dark_mode)
+        # self.icon_manager.set_theme(self.dark_mode)
         # self.response_viewer_highlighter.dark_mode = self.dark_mode
         # self.response_viewer_highlighter.rehighlight()
         # self.raw_body_content_highlighter.dark_mode = self.dark_mode

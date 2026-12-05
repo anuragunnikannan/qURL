@@ -43,6 +43,15 @@ QComboBox::down-arrow {
     background-color: #222222;
 }
 
+#toggle_mode_button {
+    qproperty-icon: url("public/light_mode.svg");
+}
+
+#toggle_mode_button:hover {
+    background-color: #222222;
+    border: none;
+}
+
 #url_input {
     padding: 5px;
     background-color: #222222;
@@ -57,6 +66,8 @@ QComboBox::down-arrow {
     padding: 7px;
     border-radius: 5px;
     font-weight: bold;
+    qproperty-icon: url("public/send-icon.svg");
+    qproperty-layoutDirection: RightToLeft;
 }
 
 #send_button:hover {
@@ -65,6 +76,7 @@ QComboBox::down-arrow {
 
 #send_button:disabled {
     background-color: #2e2e32;
+    /* qproperty-icon: url(""); */
 }
 
 QTableWidget::item:selected {
@@ -73,7 +85,7 @@ QTableWidget::item:selected {
 
 #delete_header_item_button {
     border-radius: 5px;
-
+    qproperty-icon: url("public/close-icon-light.svg");
 }
 
 /* Empty area below the last row */

@@ -1,7 +1,7 @@
 from PySide6.QtCore import QPoint
 from PySide6.QtWidgets import QAbstractItemView, QHBoxLayout, QHeaderView, QLabel, QPushButton, QTableWidget, QTableWidgetItem, QWidget, QVBoxLayout, QHeaderView
 from PySide6.QtGui import QColor, Qt
-from qt_material_icons import MaterialIcon
+# from qt_material_icons import MaterialIcon
 
 class Table(QWidget):
     def __init__(self, editable=True):
@@ -66,9 +66,6 @@ class Table(QWidget):
         btn.setObjectName("delete_header_item_button")
         btn.setFixedWidth(20)
         btn.setFixedHeight(20)
-        close_icon = MaterialIcon("close")
-        close_icon.set_color(QColor("#777777"))
-        btn.setIcon(close_icon)
         btn_layout.addWidget(btn, alignment=Qt.AlignmentFlag.AlignCenter)
         btn_layout.setContentsMargins(0, 0, 0, 0)
         btn.clicked.connect(lambda: self.remove_row(btn))

@@ -12,6 +12,6 @@ setup(
     },
     include_package_data=True,
     package_data={
-        "components": ["*.qss"]
+        "components": ["*.qss", "public/*.svg"]
     }
 )

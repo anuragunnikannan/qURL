@@ -1,20 +1,83 @@
-#method_selector {
+#MainWindow {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+QComboBox {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #555555;
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+
+/* Popup list background and text */
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #555555;
+    outline: 0px;
+    selection-background-color: #888888;
+    selection-color: #000000;
+}
+
+QComboBox QAbstractItemView::item {
     padding: 5px;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 20px;
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: url("public/down-arrow-dark.svg");
+    width: 12px;
+    height: 12px;
+    border-top: none;
+    border-left: none;
+}
+
+#main_toolbar {
+    background-color: #ffffff;
+}
+
+#toggle_mode_button {
+    qproperty-icon: url("public/dark_mode.svg");
+}
+
+#toggle_mode_button:hover {
+    background-color: #ffffff;
+    border: none;
 }
 
 #url_input {
     padding: 5px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #555555;
+    border-radius: 4px;
 }
 
 #send_button {
-    background-color: #0078d7;
+    background-color: #0d9c41;
+    color: #ffffff;
     padding: 7px;
     border-radius: 5px;
-    font-weight: normal;
+    font-weight: bold;
+    qproperty-icon: url("public/send-icon.svg");
+    qproperty-layoutDirection: RightToLeft;
+}
+
+#send_button:hover {
+    background-color: #10c050;
 }
 
 #send_button:disabled {
-    background-color: #2e2e32;
+    background-color: #aaaaaa;
+    /* qproperty-icon: url(""); */
 }
 
 QTableWidget::item:selected {
@@ -23,22 +86,155 @@ QTableWidget::item:selected {
 
 #delete_header_item_button {
     border-radius: 5px;
+    qproperty-icon: url("public/close-icon-dark.svg");
 }
 
-#body_content_type_tab_widget QTabBar::tab {
-    padding: 3px 10px;
-    font-size: 11px;
-    background: transparent;
+/* Empty area below the last row */
+QTableWidget::viewport,
+QTableWidget::viewport {
+    background-color: #ffffff;
 }
 
-#body_content_type_tab_widget QTabBar::tab:selected {
-    /* background: #2b2b36; */
-    border-bottom: 1px solid #0078d7;
-    /* color: #ffffff; */
+/* Table cells */
+QTableWidget::item,
+QTableWidget::item {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #888888;
+}
+
+QTableWidget {
+    background-color: #ffffff;
+    border: 1px solid #888888;
+    /* border-right: 1px solid #444444; */
+    /* border-top: 1px solid #444444; */
+}
+
+QTableWidget QLineEdit {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+QTableWidget::viewport {
+    background-color: #ffffff;
+}
+
+QTabBar {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+QTabBar::tab {
+    padding: 4px 10px;
+    /* font-size: 11px; */
+    background-color: transparent;
+    color: #000000;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border: 1px solid #aaa;
+}
+
+QTabBar::tab:selected {
+    background-color: #0078d7;
+    color: #ffffff;
+}
+
+QTabWidget::pane {
+    border: 1px solid #888888;
 }
 
 #raw_content_type_selector {
-    /* padding: 3px; */
-    font-size: 11px;
-    /* background: transparent; */
+    padding: 5px;
+    /* font-size: 11px; */
+}
+
+QStackedWidget {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+#form_fields_label,
+#file_fields_label,
+#binary_file_path_label {
+    color: #000000;
+}
+
+#select_file_button,
+#browse_button {
+    background-color: #0078d7;
+    color: #ffffff;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+#status_label {
+    color: #000000;
+}
+
+QPlainTextEdit {
+    background-color: #ffffff;
+    color: #000000;
+    /* border: 1px solid #888888; */
+    selection-background-color: #888888;
+    selection-color: #000000;
+}
+
+QHeaderView::section {
+    background-color: #b2b2b2;
+    color: #000000;
+    font-weight: bold;
+}
+
+QScrollBar:vertical {
+    background-color: #f0f0f0;
+    width: 8px;
+    margin: 0px;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #aaaaaa;
+    min-height: 25px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #888888;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background-color: #f0f0f0;
+}
+
+QScrollBar:horizontal {
+    background-color: #f0f0f0;
+    height: 8px;
+    margin: 0px;
+    border: none;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #aaaaaa;
+    min-width: 25px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #888888;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background-color: #f0f0f0;
 }

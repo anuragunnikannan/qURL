@@ -1,6 +1,7 @@
-from PySide6.QtWidgets import QApplication, QButtonGroup, QFileDialog, QRadioButton, QSizePolicy, QStackedWidget, QTableWidget, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout, QComboBox, QLineEdit, QPushButton, QPlainTextEdit, QSplitter, QTabWidget, QLabel, QStyledItemDelegate, QTextBrowser
+from PySide6.QtWidgets import QApplication, QButtonGroup, QFileDialog, QItemDelegate, QListView, QRadioButton, QSizePolicy, QStackedWidget, QTableWidget, QWidget, QMainWindow, QVBoxLayout, QHBoxLayout, QComboBox, QLineEdit, QPushButton, QPlainTextEdit, QSplitter, QTabWidget, QLabel, QStyledItemDelegate, QTextBrowser, QToolBar
 from PySide6.QtWebEngineWidgets import QWebEngineView
-from PySide6.QtGui import Qt, QFont, QFontMetrics
+from PySide6.QtGui import Qt, QFont, QFontMetrics, QAction, QColor, QPalette
+import components
 from components.dynamic_syntax_highlighter import DynamicHighlighter
 from components.files_table import FilesTable
 from components.table import Table
@@ -9,15 +10,19 @@ from components.syntax_highlighter import JsonHighlighter
 from qasync import asyncSlot
 from PySide6.QtGui import QIcon
 from PySide6.QtCore import QTimer, Qt
-from qt_material_icons import MaterialIcon
 from components.code_editor import CodeEditor
+from stylesheet import load_stylesheet
 from utils.http_status_codes import HTTP_STATUS_CODES
 from utils.formatter import format_response
 import traceback
 from config import config
+from pathlib import Path
+import darkdetect
+import os
+import re
 
 class MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, dark_mode):
         super().__init__()
         self.setWindowTitle("qURL")
 
@@ -27,8 +32,29 @@ class MainWindow(QMainWindow):
         
         self.resize(width, height)
 
+        self.dark_mode = dark_mode
+
+        toolbar = QToolBar("My main toolbar")
+        toolbar.setObjectName("main_toolbar")
+        toolbar.setMovable(False)
+        self.addToolBar(toolbar)
+
+        self.toggle_mode_button_action = QAction("Light mode", self)
+        self.toggle_mode_button_action.triggered.connect(self.toggle_mode)
+
+        # spacer added to push the toggle button to the right side of the toolbar
+        spacer = QWidget()
+        spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        toolbar.addWidget(spacer)
+
+        toolbar.addAction(self.toggle_mode_button_action)
+        self.theme_btn = toolbar.widgetForAction(self.toggle_mode_button_action)
+        self.theme_btn.setObjectName("toggle_mode_button")
+
         self.combo_box = QComboBox(self)
         self.combo_box.setObjectName("method_selector")
+        self.combo_box.setView(QListView())
+        # self.combo_box.setItemDelegate(QItemDelegate(self.combo_box))
         self.combo_box.addItem("GET")
         self.combo_box.addItem("POST")
         self.combo_box.addItem("PUT")
@@ -40,8 +66,9 @@ class MainWindow(QMainWindow):
 
         self.send_button = QPushButton("Send  ")
         self.send_button.setObjectName("send_button")
-        self.send_button.setIcon(QIcon(MaterialIcon("send")))
-        self.send_button.setLayoutDirection(Qt.RightToLeft)
+        # self.icon_manager.register("send", self.send_button, "send")
+        # self.send_button.setIcon(QIcon(MaterialIcon("send")))
+        # self.send_button.setLayoutDirection(Qt.RightToLeft)
         self.send_button.clicked.connect(self.button_clicked)
 
         # left section
@@ -51,6 +78,7 @@ class MainWindow(QMainWindow):
         top_layout.addWidget(self.send_button)
 
         self.header_input = Table(editable=True)
+        # self.header_input.setObjectName("header_input")
         self.body_input_raw_editor = CodeEditor()
         metrics = QFontMetrics(self.header_input.font())
         self.body_input_raw_editor.setTabStopDistance(4 * metrics.horizontalAdvance(' '))
@@ -67,8 +95,10 @@ class MainWindow(QMainWindow):
         form_data_layout = QVBoxLayout(form_data_layout_widget)
 
         form_fields_label = QLabel("Form Fields")
+        form_fields_label.setObjectName("form_fields_label")
         self.body_content_formdata_table = Table(editable=True)
         fields_label = QLabel("Files")
+        fields_label.setObjectName("file_fields_label")
         self.body_content_files_table = FilesTable()
         form_data_layout.addWidget(form_fields_label)
         form_data_layout.addWidget(self.body_content_formdata_table)
@@ -79,13 +109,16 @@ class MainWindow(QMainWindow):
         binary_file_layout = QVBoxLayout(binary_file_layout_widget)
         binary_file_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.body_content_binary_file_path = QLabel("No file selected")
+        self.body_content_binary_file_path.setObjectName("binary_file_path_label")
         select_file_button = QPushButton("Select File")
+        select_file_button.setObjectName("select_file_button")
         select_file_button.clicked.connect(self.select_binary_file)
         binary_file_layout.addWidget(self.body_content_binary_file_path)
         binary_file_layout.addWidget(select_file_button)
 
         self.body_content_type_tab_widget = QTabWidget()
         self.body_content_type_tab_widget.setObjectName("body_content_type_tab_widget")
+        self.body_content_type_tab_widget.setDocumentMode(True)
         self.body_content_type_tab_widget.addTab(QStackedWidget(), "none")
         self.body_content_type_tab_widget.addTab(form_data_layout_widget, "form-data")
         self.body_content_type_tab_widget.addTab(self.body_content_urlencoded_table, "urlencoded")
@@ -93,11 +126,13 @@ class MainWindow(QMainWindow):
         self.body_content_type_tab_widget.addTab(self.body_input_raw_editor, "raw")
 
         self.raw_content_type_selector = QComboBox()
+        self.raw_content_type_selector.setView(QListView())
         self.raw_content_type_selector.setObjectName("raw_content_type_selector")
         self.raw_content_type_selector.addItems(["json", "html", "xml", "text"])
         self.raw_content_type_selector.hide()
-        self.raw_body_content_highlighter = DynamicHighlighter(self.body_input_raw_editor.document())
+        self.raw_body_content_highlighter = DynamicHighlighter(self.body_input_raw_editor.document(), self.dark_mode)
         self.raw_content_type_selector.currentTextChanged.connect(self.on_raw_content_type_changed)
+        self.raw_content_type_selector.setObjectName("raw_content_type_selector")
 
         self.body_content_type_tab_widget.currentChanged.connect(self.body_content_type_tab_widget_changed)
 
@@ -107,6 +142,7 @@ class MainWindow(QMainWindow):
         central_layout = QSplitter(Qt.Horizontal)
 
         request_tab_widget = QTabWidget()
+        request_tab_widget.setObjectName("request_tab_widget")
 
         request_tab_widget.addTab(self.header_input, "Headers")
         request_tab_widget.addTab(body_tab, "Body")
@@ -115,8 +151,11 @@ class MainWindow(QMainWindow):
         # right section
 
         self.status_label = QLabel("")
+        self.status_label.setObjectName("status_label")
         self.size_label = QLabel("")
+        self.size_label.setObjectName("status_label")
         self.time_label = QLabel("")
+        self.time_label.setObjectName("status_label")
       
         self.response_viewer = CodeEditor()
         metrics = QFontMetrics(self.response_viewer.font())
@@ -126,7 +165,8 @@ class MainWindow(QMainWindow):
         
         # Dynamic highlighter setup
         self.response_viewer_highlighter = DynamicHighlighter(
-            self.response_viewer.document()
+            self.response_viewer.document(),
+            self.dark_mode
         )
         
         self.response_header_editor = Table(editable=False)
@@ -137,6 +177,7 @@ class MainWindow(QMainWindow):
         self.response_preview.setHtml("<p></p>")
 
         response_tab_widget = QTabWidget()
+        response_tab_widget.setObjectName("response_tab_widget")
         
 
         response_tab_widget.addTab(self.response_viewer, "Response")
@@ -159,6 +200,16 @@ class MainWindow(QMainWindow):
         
         self.setCentralWidget(container)
         self.status_bar = self.statusBar()
+
+    def toggle_mode(self):    
+        app = QApplication.instance()
+
+        self.dark_mode = not self.dark_mode
+        app.setStyleSheet(load_stylesheet(dark_mode=self.dark_mode))
+        self.response_viewer_highlighter.set_theme(self.dark_mode)
+        self.raw_body_content_highlighter.set_theme(self.dark_mode)
+
+
 
     @asyncSlot()
     async def button_clicked(self):
@@ -187,13 +238,13 @@ class MainWindow(QMainWindow):
 
             color = "white"
             if result["status"] >= 100 and result["status"] < 200:
-                color = "blue"
+                color = "#0078d7"
             elif result["status"] >= 200 and result["status"] < 300:
-                color = "green"
+                color = "#0d9c41"
             elif result["status"] >= 300 and result["status"] < 400:
-                color = "orange"
+                color = "#ffa500"
             else:
-                color = "red"
+                color = "#ff0000"
 
             self.response_header_editor.set_data(result["headers"])
             self.response_viewer.setPlainText(format_response(str(result["content"]), result["headers"]["content-type"]))

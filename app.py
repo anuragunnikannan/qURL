@@ -7,6 +7,7 @@ from qasync import QEventLoop
 import asyncio
 from PySide6.QtCore import Qt
 from PySide6.QtGui import Qt
+from stylesheet import load_stylesheet
 from ui import MainWindow
 import components
 # import hupper
@@ -16,19 +17,12 @@ def create_app():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
 
-    base_dir = os.path.dirname(os.path.abspath(components.__file__))
-    qss_path = os.path.join(base_dir, "style.qss")
-    with open(qss_path, "r") as f:
-        app.setStyleSheet(f.read())
-
     is_dark = darkdetect.isDark()
 
-    if is_dark:
-        QApplication.styleHints().setColorScheme(Qt.ColorScheme.Dark)
-    else:
-        QApplication.styleHints().setColorScheme(Qt.ColorScheme.Light)
-        
-    window = MainWindow()
+    app.setStyleSheet(load_stylesheet(dark_mode=is_dark))
+
+    window = MainWindow(dark_mode=is_dark)
+    window.setObjectName("MainWindow")
     window.show()
 
     loop = QEventLoop(app)

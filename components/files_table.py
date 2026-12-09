@@ -1,7 +1,6 @@
 from PySide6.QtCore import QPoint
 from PySide6.QtWidgets import QAbstractItemView, QHBoxLayout, QHeaderView, QLabel, QPushButton, QTableWidget, QTableWidgetItem, QWidget, QVBoxLayout, QHeaderView, QLineEdit, QFileDialog
-from PySide6.QtGui import QIcon, Qt
-from qt_material_icons import MaterialIcon
+from PySide6.QtGui import QColor, QIcon, Qt
 
 class FilePickerCell(QWidget):
     def __init__(self, parent=None):
@@ -20,6 +19,7 @@ class FilePickerCell(QWidget):
         self.path_edit.setPlaceholderText("Select file...")
 
         self.browse_btn = QPushButton("Browse")
+        self.browse_btn.setObjectName("browse_button")
         self.browse_btn.setFixedWidth(65)
         self.browse_btn.clicked.connect(self._browse)
 
@@ -48,6 +48,7 @@ class FilesTable(QWidget):
         
         self.table = QTableWidget(0, 3)
         self.table.setHorizontalHeaderLabels([" ", "Key", "Value"])
+        self.setObjectName("files_table")
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
         self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)
         self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
@@ -88,7 +89,6 @@ class FilesTable(QWidget):
         btn.setObjectName("delete_header_item_button")
         btn.setFixedWidth(20)
         btn.setFixedHeight(20)
-        btn.setIcon(QIcon(MaterialIcon("close")))
         btn_layout.addWidget(btn, alignment=Qt.AlignmentFlag.AlignCenter)
         btn_layout.setContentsMargins(0, 0, 0, 0)
         btn.clicked.connect(lambda: self.remove_row(btn))

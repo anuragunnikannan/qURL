@@ -11,6 +11,7 @@ from qasync import asyncSlot
 from PySide6.QtGui import QIcon
 from PySide6.QtCore import QTimer, Qt
 from components.code_editor import CodeEditor
+from stylesheet import load_stylesheet
 from utils.http_status_codes import HTTP_STATUS_CODES
 from utils.formatter import format_response
 import traceback
@@ -201,34 +202,35 @@ class MainWindow(QMainWindow):
         self.status_bar = self.statusBar()
 
     def toggle_mode(self):
-        hints = QApplication.instance().styleHints()
+        # hints = QApplication.instance().styleHints()
     
         app = QApplication.instance()
-        base_dir = os.path.dirname(os.path.abspath(components.__file__))
-        project_dir = os.path.dirname(base_dir)
-        qss_path = os.path.join(base_dir, "style.qss")
+        # base_dir = os.path.dirname(os.path.abspath(components.__file__))
+        # project_dir = os.path.dirname(base_dir)
+        # qss_path = os.path.join(base_dir, "style.qss")
 
-        if self.dark_mode:
-            # hints.setColorScheme(Qt.ColorScheme.Light)
-            qss_path = os.path.join(base_dir, "style.qss")
-            # self.toggle_mode_button_action.setIcon(self.dark_icon)
-        else:
-            # hints.setColorScheme(Qt.ColorScheme.Dark)
-            qss_path = os.path.join(base_dir, "style_dark.qss")
-            # self.toggle_mode_button_action.setIcon(self.light_icon)
+        # if self.dark_mode:
+        #     # hints.setColorScheme(Qt.ColorScheme.Light)
+        #     qss_path = os.path.join(base_dir, "style.qss")
+        #     # self.toggle_mode_button_action.setIcon(self.dark_icon)
+        # else:
+        #     # hints.setColorScheme(Qt.ColorScheme.Dark)
+        #     qss_path = os.path.join(base_dir, "style_dark.qss")
+        #     # self.toggle_mode_button_action.setIcon(self.light_icon)
 
-        with open(qss_path, "r") as f:
-            stylesheet = f.read()
-            public_dir = os.path.join(project_dir, "public").replace("\\", "/")
-            # Resolve SVG paths relative to the project directory
-            stylesheet = re.sub(
-                r'url\(["\']?public/',
-                lambda match: f'url("{public_dir}/',
-                stylesheet
-            )
-            app.setStyleSheet(stylesheet)
+        # with open(qss_path, "r") as f:
+        #     stylesheet = f.read()
+        #     public_dir = os.path.join(project_dir, "public").replace("\\", "/")
+        #     # Resolve SVG paths relative to the project directory
+        #     stylesheet = re.sub(
+        #         r'url\(["\']?public/',
+        #         lambda match: f'url("{public_dir}/',
+        #         stylesheet
+        #     )
+        #     app.setStyleSheet(stylesheet)
 
         self.dark_mode = not self.dark_mode
+        app.setStyleSheet(load_stylesheet(dark_mode=self.dark_mode))
         self.response_viewer_highlighter.set_theme(self.dark_mode)
         self.raw_body_content_highlighter.set_theme(self.dark_mode)
         # self.icon_manager.set_theme(self.dark_mode)

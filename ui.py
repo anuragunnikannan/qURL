@@ -18,6 +18,7 @@ from config import config
 from pathlib import Path
 import darkdetect
 import os
+import re
 
 class MainWindow(QMainWindow):
     def __init__(self, dark_mode):
@@ -204,6 +205,7 @@ class MainWindow(QMainWindow):
     
         app = QApplication.instance()
         base_dir = os.path.dirname(os.path.abspath(components.__file__))
+        project_dir = os.path.dirname(base_dir)
         qss_path = os.path.join(base_dir, "style.qss")
 
         if self.dark_mode:
@@ -216,7 +218,15 @@ class MainWindow(QMainWindow):
             # self.toggle_mode_button_action.setIcon(self.light_icon)
 
         with open(qss_path, "r") as f:
-            app.setStyleSheet(f.read())
+            stylesheet = f.read()
+            public_dir = os.path.join(project_dir, "public").replace("\\", "/")
+            # Resolve SVG paths relative to the project directory
+            stylesheet = re.sub(
+                r'url\(["\']?public/',
+                lambda match: f'url("{public_dir}/',
+                stylesheet
+            )
+            app.setStyleSheet(stylesheet)
 
         self.dark_mode = not self.dark_mode
         self.response_viewer_highlighter.set_theme(self.dark_mode)

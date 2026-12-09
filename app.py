@@ -19,17 +19,12 @@ def create_app():
 
     base_dir = os.path.dirname(os.path.abspath(components.__file__))
     project_dir = os.path.dirname(base_dir)
-    print(f"Base directory for components: {base_dir}")
-    print(f"Project directory: {project_dir}")
     qss_path = os.path.join(base_dir, "style.qss")
 
     is_dark = darkdetect.isDark()
 
     if is_dark:
         qss_path = os.path.join(base_dir, "style_dark.qss")
-        QApplication.styleHints().setColorScheme(Qt.ColorScheme.Dark)
-    else:
-        QApplication.styleHints().setColorScheme(Qt.ColorScheme.Light)
 
     with open(qss_path, "r") as f:
         stylesheet = f.read()

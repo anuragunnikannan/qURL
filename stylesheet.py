@@ -1,6 +1,5 @@
 import os
 import re
-from pathlib import Path
 import components
 
 
@@ -19,8 +18,6 @@ def load_stylesheet(dark_mode=False):
 
     with open(qss_path, "r", encoding="utf-8") as file:
         stylesheet = file.read()
-
-    # public_uri = public_dir.resolve().as_uri()
 
     stylesheet = re.sub(
         r'url\(["\']?public/',

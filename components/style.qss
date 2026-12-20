@@ -44,6 +44,11 @@ QComboBox::down-arrow {
     background-color: #ffffff;
 }
 
+
+#add_new_tab_button {
+    qproperty-icon: url("public/add_icon_dark.svg");
+}
+
 #toggle_mode_button {
     qproperty-icon: url("public/dark_mode.svg");
 }
